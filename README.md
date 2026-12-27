@@ -56,12 +56,11 @@ To set it up:
    variable.
 4. Set `GMAIL_FETCH_LABEL` (for example, `"Python course for masters"`). Each
    message with this label will be considered as a submission.
-5. Create a Gmail filter. It can be created manually via Gmail client or
-   automatically. In the latter case, it is necessary to
-   set `GMAIL_FETCH_KEYWORD` and `GMAIL_FETCH_ALIAS`. All messages that are
+5. Set `GMAIL_FETCH_KEYWORD` and `GMAIL_FETCH_ALIAS`. They are used to create a
+   Gmail filter automatically. All messages that are
    addressed to `GMAIL_FETCH_ALIAS` and contain `GMAIL_FETCH_KEYWORD` in the
    subject will be marked with `GMAIL_FETCH_LABEL`.
-6. Set `GMAIL_SENDER_NAME` and `GMAIL_SENDER_EMAIL` to specify the "from" part
+6. Set `GMAIL_SEND_NAME` and `GMAIL_SEND_EMAIL` to specify the "from" part
    of outgoing messages.
 
 ### Step 4: Prepare database
@@ -90,7 +89,7 @@ server `SERVICE_EMAIL_SERVER` via `SERVICE_EMAIL_PORT` port.
 ### Step 6: Install dependencies
 
 All the necessary dependencies are listed in `requirements.txt`. So, you should
-install Python 3.9 (or newer) on your system, create a virtual environment, and
+install Python 3.9 on your system, create a virtual environment, and
 install packages as usual:
 
 ```shell
@@ -114,7 +113,7 @@ folder structure, and content of the `nbgrader_config.py` file can be
 found [in its docs](https://nbgrader.readthedocs.io/en/stable/).
 
 To add an assignment, you should launch Jupyter from the project root, move
-to `Formgrader` page and click on `Add new assignment`. Use can
+to `Formgrader` page and click on `Add new assignment`. You can
 use `add_lesson.py` script to do the same.
 
 Open the assignment source folder, add a notebook and necessary files. Note
@@ -123,7 +122,7 @@ that the name of the notebook must match the assignment name.
 The notebook should contain tasks for students. Each task must consist of the
 following cells:
 
-1. One read-only markdown cell with the text of pattern `TODO: <Task name>`.
+1. One read-only markdown cell with the text of pattern `#### TODO: <Task name>`.
    These task names will be automatically parsed for feedbacks. The pattern of
    task names can be changed in `definitions.py`.
 2. One or several cells with `### BEGIN SOLUTION` and `### END SOLUTION`
